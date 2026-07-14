@@ -1,0 +1,36 @@
+import java.sql.*;
+class DemoTransaction{
+public static void main(String[] args){
+try{
+Class.forName("oracle.jdbc.Driver.OracleDriver");
+String url="jdbc.mysql://localhost:3306/ajdb";
+String username="root";
+String password=" ";
+Connection con=DriverManager.getConnection(url,username,password);
+Statement stmt=con.createStatement();
+con.setautocommit(false);
+try{
+int i1=stmt.executeUpdate("insert into studentvalues('1220','ram','eluru')");
+int i2=stmt.executeUpdate("update student set  address='hyderbad' where roll='1220')");
+int i3=stmt.executeUpdate("delete from student where roll='1211'");
+com.commit();
+System.out.println("transaction is success");
+}
+catch(Exception e){
+try{
+con.rolback();
+System.out.println("transaction is failed");
+}
+catch(Exception ex){
+System.out.println(ex);
+}
+}
+stmt.close();
+con.close();
+System.out.println("connection is closed");
+}
+catch(Exception e){
+System.out.println(e);
+}
+}
+}
